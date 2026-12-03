@@ -10,17 +10,30 @@ DAYS = ["Понедельник", "Вторник", "Среда", "Четвер�
 TIME = re.compile(r"^\d\d\.\d\d-\d\d\.\d\d$")
 
 
+def get_retry(session, url, tries=5):
+    """GET с повторами: сайт иногда не пускает серверы GitHub с первого раза."""
+    import time, requests
+    for i in range(tries):
+        try:
+            return session.get(url, timeout=(10, 40)).text if url == PAGE else session.get(url, timeout=(10, 60))
+        except requests.RequestException as e:
+            print(f"попытка {i + 1}/{tries} не удалась: {type(e).__name__}")
+            if i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
+
+
 def make_session():
     """Сессия с пройденной cookie-проверкой сайта. Возвращает (session, html страницы)."""
     import requests
     s = requests.Session()
     s.headers["User-Agent"] = "Mozilla/5.0"
-    html = s.get(PAGE, timeout=30).text
+    html = get_retry(s, PAGE)
     # сайт защищён cookie-редиректом: ставим cookie и повторяем запрос
     m = re.search(r"document\.cookie\s*=\s*[\"']([^=\"']+)=([^;\"']+)", html)
     if m and ".xls" not in html:
         s.cookies.set(m.group(1), m.group(2), domain="rgkript.ru")
-        html = s.get(PAGE, timeout=30).text
+        html = get_retry(s, PAGE)
     return s, html
 
 

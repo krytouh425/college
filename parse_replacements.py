@@ -7,7 +7,7 @@
 import json, os, re, sys, datetime
 from urllib.parse import urljoin
 import pdfplumber
-from parse_schedule import make_session, GROUP, PAGE
+from parse_schedule import make_session, get_retry, GROUP, PAGE
 
 OUT = "replacements.json"
 KEEP_DAYS = 10
@@ -37,7 +37,7 @@ def download(target):
     """Возвращает путь к PDF или None, если файла на эту дату ещё нет."""
     s, html = make_session()
     for url in candidate_urls(html, target):
-        r = s.get(url, timeout=60)
+        r = get_retry(s, url)
         if r.status_code == 200 and r.content[:4] == b"%PDF":
             open("zameny.pdf", "wb").write(r.content)
             return "zameny.pdf", url
