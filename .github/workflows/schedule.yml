@@ -1,6 +1,7 @@
 name: update-schedule
 on:
-  schedule: [{cron: "0 4,10 * * *"}]
+  schedule:
+    - cron: "0 16 * * 1"   # каждый понедельник в 19:00 по Москве
   workflow_dispatch:
 permissions: {contents: write}
 jobs:
