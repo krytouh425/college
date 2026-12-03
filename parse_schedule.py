@@ -10,10 +10,9 @@ DAYS = ["Понедельник", "Вторник", "Среда", "Четвер�
 TIME = re.compile(r"^\d\d\.\d\d-\d\d\.\d\d$")
 
 
-def download():
-    """Открывает страницу, находит ссылку на .xls/.xlsx, скачивает файл."""
+def make_session():
+    """Сессия с пройденной cookie-проверкой сайта. Возвращает (session, html страницы)."""
     import requests
-    from urllib.parse import urljoin
     s = requests.Session()
     s.headers["User-Agent"] = "Mozilla/5.0"
     html = s.get(PAGE, timeout=30).text
@@ -22,6 +21,13 @@ def download():
     if m and ".xls" not in html:
         s.cookies.set(m.group(1), m.group(2), domain="rgkript.ru")
         html = s.get(PAGE, timeout=30).text
+    return s, html
+
+
+def download():
+    """Открывает страницу, находит ссылку на .xls/.xlsx, скачивает файл."""
+    from urllib.parse import urljoin
+    s, html = make_session()
     links = re.findall(r'href=["\']([^"\']+\.xlsx?)["\']', html, re.I)
     if not links:
         raise SystemExit("Не нашёл ссылку на .xls на странице")
