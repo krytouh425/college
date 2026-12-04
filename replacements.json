@@ -7,8 +7,23 @@
    "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-04.12.26-g.pdf"
   },
   "2026-12-05": {
-   "status": "not_published",
-   "items": []
+   "status": "ok",
+   "items": [
+    {
+     "pairs": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "kind": "replace",
+     "teacher": "Бураков А.С.",
+     "subject": "",
+     "room": "221",
+     "orig_teacher": "Бураков А.С."
+    }
+   ],
+   "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-05.12.26-g.pdf"
   }
  }
 }
