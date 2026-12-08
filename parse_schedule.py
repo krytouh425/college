@@ -10,7 +10,7 @@ DAYS = ["Понедельник", "Вторник", "Среда", "Четвер�
 TIME = re.compile(r"^\d\d\.\d\d-\d\d\.\d\d$")
 
 
-def get_retry(session, url, tries=5):
+def get_retry(session, url, tries=8):
     """GET с повторами: сайт иногда не пускает серверы GitHub с первого раза."""
     import time, requests
     for i in range(tries):
@@ -20,7 +20,7 @@ def get_retry(session, url, tries=5):
             print(f"попытка {i + 1}/{tries} не удалась: {type(e).__name__}")
             if i == tries - 1:
                 raise
-            time.sleep(5 * (i + 1))
+            time.sleep(30 * (i + 1))
 
 
 def make_session():
