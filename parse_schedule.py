@@ -68,6 +68,7 @@ def parse(path):
         week_start = f"{y}-{d.group(2)}-{int(d.group(1)):02d}"
     else:
         week_start = None
+        week_type = re.search(r"\((\w+ неделя)\)", head)
 
     days = {n: [] for n in DAYS}
     r = start + 2                      # пропускаем строку с названиями дней
