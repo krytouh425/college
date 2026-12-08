@@ -114,21 +114,35 @@ if __name__ == "__main__":
 
     data = load()
     data["group"] = group
-    target = msk_today() + datetime.timedelta(days=1)
-    url = None
-    if not pdf_path:
-        pdf_path, url = download(target)
-
-    if not pdf_path:
-        key = target.isoformat()
-        if data["days"].get(key, {}).get("status") != "ok":
-            data["days"][key] = {"status": "not_published", "items": []}
-        print("PDF на", key, "ещё не опубликован")
-    else:
+    today = msk_today()
+    if pdf_path:
         date, items = parse_pdf(pdf_path, group)
-        key = date or target.isoformat()
-        data["days"][key] = {"status": "ok", "items": items, "source": url}
+        key = date or (today + datetime.timedelta(days=1)).isoformat()
+        data["days"][key] = {"status": "ok", "items": items, "source": None}
         print(f"OK {key}: найдено строк для {group}: {len(items)}")
+    else:
+        # завтра — как раньше; сегодня — только если там всё ещё нет «ok» (после сбоя вчера)
+        targets = [today + datetime.timedelta(days=1)]
+        if data["days"].get(today.isoformat(), {}).get("status") != "ok":
+            targets.insert(0, today)
+        for target in targets:
+            key = target.isoformat()
+            try:
+                p, url = download(target)
+            except Exception as e:      # сайт не отвечает — дальше не пробуем, чтобы не ждать вдвое дольше
+                print("сайт недоступен:", type(e).__name__)
+                for t in targets[targets.index(target):]:
+                    if data["days"].get(t.isoformat(), {}).get("status") != "ok":
+                        data["days"][t.isoformat()] = {"status": "not_published", "items": []}
+                break
+            if not p:
+                if data["days"].get(key, {}).get("status") != "ok":
+                    data["days"][key] = {"status": "not_published", "items": []}
+                print("PDF на", key, "ещё не опубликован")
+            else:
+                date, items = parse_pdf(p, group)
+                data["days"][date or key] = {"status": "ok", "items": items, "source": url}
+                print(f"OK {date or key}: найдено строк для {group}: {len(items)}")
 
     limit = (msk_today() - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     data["days"] = {k: v for k, v in sorted(data["days"].items()) if k >= limit}
