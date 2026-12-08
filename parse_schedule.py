@@ -60,10 +60,14 @@ def parse(path):
         raise SystemExit(f"Группа {GROUP} не найдена")
 
     # заголовок блока: «с 01.12.26 г. (нижняя неделя)»
-    head = " ".join(cell(r, 1) for r in range(start - 4, start))
-    d = re.search(r"с\s+(\d\d)\.(\d\d)\.(\d\d)", head)
-    week_start = f"20{d.group(3)}-{d.group(2)}-{d.group(1)}" if d else None
-    week_type = re.search(r"\((\w+ неделя)\)", head)
+    head = " ".join(cell(r, c) for r in range(max(0, start - 6), start) for c in range(0, 4))
+    d = re.search(r"с\s+(\d{1,2})\.(\d{2})\.(\d{2,4})", head)
+    if d:
+        y = d.group(3)
+        y = y if len(y) == 4 else "20" + y
+        week_start = f"{y}-{d.group(2)}-{int(d.group(1)):02d}"
+    else:
+        week_start = None
 
     days = {n: [] for n in DAYS}
     r = start + 2                      # пропускаем строку с названиями дней
