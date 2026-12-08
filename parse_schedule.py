@@ -4,6 +4,7 @@
 import json, re, sys
 import xlrd
 
+PAGE_DATE = None
 GROUP = "ПО-33к"
 PAGE = "https://rgkript.ru/raspisanie-zanyatiy"
 DAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"]
@@ -41,6 +42,9 @@ def download():
     """Открывает страницу, находит ссылку на .xls/.xlsx, скачивает файл."""
     from urllib.parse import urljoin
     s, html = make_session()
+    global PAGE_DATE
+    m = re.search(r"занятий\s+с\s+(\d\d)\.(\d\d)\.(\d{4})", html.replace("&nbsp;", " ").replace("\xa0", " "))
+    PAGE_DATE = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None
     links = re.findall(r'href=["\']([^"\']+\.xlsx?)["\']', html, re.I)
     if not links:
         raise SystemExit("Не нашёл ссылку на .xls на странице")
@@ -68,7 +72,9 @@ def parse(path):
         week_start = f"{y}-{d.group(2)}-{int(d.group(1)):02d}"
     else:
         week_start = None
-        week_type = re.search(r"\((\w+ неделя)\)", head)
+    if not week_start:
+        week_start = PAGE_DATE
+    week_type = re.search(r"\((\w+ неделя)\)", head)
 
     days = {n: [] for n in DAYS}
     r = start + 2                      # пропускаем строку с названиями дней
