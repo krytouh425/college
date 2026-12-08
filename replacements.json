@@ -35,12 +35,9 @@
    "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-07.12.26-g.pdf"
   },
   "2026-12-08": {
-   "status": "not_published",
-   "items": []
-  },
-  "2026-12-09": {
-   "status": "not_published",
-   "items": []
+   "status": "ok",
+   "items": [],
+   "source": null
   }
  }
 }
