@@ -1,9 +1,7 @@
 name: update-replacements
 on:
   schedule:
-    - cron: "0 13 * * *"     # каждый день в 16:00 по Москве
-    - cron: "0 17 * * *"     # каждый день в 20:00 по Москве
-    - cron: "30 18 * * *"    # запасной запуск в 21:30 по Москве
+    - cron: "7,37 13-20 * * *"
   workflow_dispatch:
 permissions: {contents: write}
 jobs:
