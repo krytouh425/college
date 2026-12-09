@@ -69,9 +69,16 @@ def classify(orig, repl):
     return "replace", r, subj
 
 
+def norm_group(x):
+    """'ПО-33к', 'ПО-33', 'ПО 33 К' -> 'по-33' (в заменах букву «к» часто не пишут)."""
+    x = re.sub(r"[\s\u00a0]+", "", x.casefold())
+    x = re.sub(r"[\u2010-\u2015\u2212]", "-", x).replace(" ", "")
+    return re.sub(r"[кk]$", "", x)
+
+
 def parse_pdf(path, group):
     items, date = [], None
-    g = group.casefold()
+    g = norm_group(group)
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
             if date is None:
@@ -82,7 +89,7 @@ def parse_pdf(path, group):
             for table in page.extract_tables():
                 for row in table:
                     cells = [(c or "").replace("\n", " ").strip() for c in row]
-                    if len(cells) < 4 or cells[0].casefold() != g:
+                    if len(cells) < 4 or norm_group(cells[0]) != g:
                         continue
                     room = cells[4] if len(cells) > 4 else ""
                     kind, teacher, subj = classify(cells[2], cells[3])
@@ -109,7 +116,9 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     group = GROUP
     if "--group" in args:
-        i = args.index("--group"); group = args[i + 1]; del args[i:i + 2]
+        i = args.index("--group");
+        group = args[i + 1];
+        del args[i:i + 2]
     pdf_path = args[0] if args else None
 
     data = load()
@@ -129,7 +138,7 @@ if __name__ == "__main__":
             key = target.isoformat()
             try:
                 p, url = download(target)
-            except Exception as e:      # сайт не отвечает — дальше не пробуем, чтобы не ждать вдвое дольше
+            except Exception as e:  # сайт не отвечает — дальше не пробуем, чтобы не ждать вдвое дольше
                 print("сайт недоступен:", type(e).__name__)
                 for t in targets[targets.index(target):]:
                     if data["days"].get(t.isoformat(), {}).get("status") != "ok":
