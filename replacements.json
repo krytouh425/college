@@ -61,8 +61,20 @@
    "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-10.12.26-g-izm..pdf"
   },
   "2026-12-11": {
-   "status": "not_published",
-   "items": []
+   "status": "ok",
+   "items": [
+    {
+     "pairs": [
+      4
+     ],
+     "kind": "replace",
+     "teacher": "Деркун А.В.",
+     "subject": "",
+     "room": "121",
+     "orig_teacher": "Деркун А.В."
+    }
+   ],
+   "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-11.12.26-g-izm.-1.pdf"
   }
  }
 }
