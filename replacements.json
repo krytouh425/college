@@ -1,11 +1,6 @@
 {
  "group": "ПО-33к",
  "days": {
-  "2026-12-07": {
-   "status": "ok",
-   "items": [],
-   "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-07.12.26-g.pdf"
-  },
   "2026-12-08": {
    "status": "ok",
    "items": [],
@@ -92,6 +87,10 @@
     }
    ],
    "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-18.12.26-g-izm..pdf"
+  },
+  "2026-12-19": {
+   "status": "not_published",
+   "items": []
   }
  }
 }
