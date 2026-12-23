@@ -73,12 +73,27 @@
    "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-22.12.26-g.pdf"
   },
   "2026-12-23": {
-   "status": "not_published",
-   "items": []
+   "status": "ok",
+   "items": [
+    {
+     "pairs": [
+      3,
+      4,
+      5
+     ],
+     "kind": "cancel",
+     "teacher": "",
+     "subject": "",
+     "room": "",
+     "orig_teacher": "Бураков А.С."
+    }
+   ],
+   "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-23.12.26-g.pdf"
   },
   "2026-12-24": {
-   "status": "not_published",
-   "items": []
+   "status": "ok",
+   "items": [],
+   "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-24.12.26-g.pdf"
   }
  }
 }
