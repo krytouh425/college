@@ -87,8 +87,50 @@
    "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-24.12.26-g.pdf"
   },
   "2026-12-25": {
-   "status": "not_published",
-   "items": []
+   "status": "ok",
+   "items": [
+    {
+     "pairs": [
+      1
+     ],
+     "kind": "extra",
+     "teacher": "Мамаева Е.Е.",
+     "subject": "",
+     "room": "с/з",
+     "orig_teacher": "Дополнительно"
+    },
+    {
+     "pairs": [
+      2
+     ],
+     "kind": "extra",
+     "teacher": "Скорописова И.Е. Ольховикова О.В.",
+     "subject": "",
+     "room": "208 130а",
+     "orig_teacher": "Дополнительно"
+    },
+    {
+     "pairs": [
+      4
+     ],
+     "kind": "replace",
+     "teacher": "Бураков А.С.",
+     "subject": "",
+     "room": "ВЦ-2",
+     "orig_teacher": "Мамаева Е.Е."
+    },
+    {
+     "pairs": [
+      5
+     ],
+     "kind": "cancel",
+     "teacher": "",
+     "subject": "",
+     "room": "",
+     "orig_teacher": "Скорописова И.Е. Ольховикова О.В."
+    }
+   ],
+   "source": "https://rgkript.ru/wp-content/uploads//2026/12/ZAMENY-25.12.26-g-1.pdf"
   },
   "2026-12-26": {
    "status": "not_published",
