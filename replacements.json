@@ -1,10 +1,6 @@
 {
  "group": "ПО-33к",
  "days": {
-  "2026-12-20": {
-   "status": "not_published",
-   "items": []
-  },
   "2026-12-21": {
    "status": "ok",
    "items": [],
@@ -101,6 +97,14 @@
    "items": []
   },
   "2026-12-30": {
+   "status": "not_published",
+   "items": []
+  },
+  "2026-12-31": {
+   "status": "not_published",
+   "items": []
+  },
+  "2027-01-01": {
    "status": "not_published",
    "items": []
   }
