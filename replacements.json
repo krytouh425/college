@@ -101,6 +101,10 @@
   "2027-01-02": {
    "status": "not_published",
    "items": []
+  },
+  "2027-01-03": {
+   "status": "not_published",
+   "items": []
   }
  }
 }
